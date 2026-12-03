@@ -1,0 +1,23 @@
+[project]
+name = "vijay-api-worker"
+version = "1.0.0"
+description = "V-Scientific public utility API on Cloudflare Workers"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi<0.142",
+    "python-multipart",
+    "qrcode",
+    "pillow",
+]
+
+[dependency-groups]
+dev = [
+    "workers-py",
+    "workers-runtime-sdk",
+    "pytest",
+    "httpx",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["src", "tests"]
+testpaths = ["tests"]

@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Virtual envs and vendored deps (recreated by `uv sync`)
+.venv/
+.venv-workers/
+python_modules/
+node_modules/
+
+# Tooling / build artifacts
+.wrangler/
+.pytest_cache/
+dist/
+deploy.log
+
+# Local secrets (never commit real keys)
+.env
+.env.*
+!.env.example
+secrets.toml
