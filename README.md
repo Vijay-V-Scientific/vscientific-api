@@ -19,6 +19,9 @@ robotics research.
 | | `POST /image/thumbnail` | JPEG thumbnail | 3 |
 | | `POST /image/dominant-color` | dominant-colour palette (median-cut) | 2 |
 | | `POST /image/exif-strip` | remove EXIF/GPS metadata | 2 |
+| | `POST /image/convert` | convert format (webp/jpeg/png/gif/bmp) | 2 |
+| | `POST /image/crop` | crop by left/top/width/height | 2 |
+| | `POST /image/base64` | image → base64 data URI | 1 |
 | **QR / barcode** | `POST /qr/generate` | QR PNG, custom size + colour | 2 |
 | | `POST /qr/svg` | QR as scalable vector SVG | 2 |
 | **Data** | `POST /csv/to-json` | CSV/TSV → JSON, auto-delimiter sniff | 1 |
@@ -32,7 +35,7 @@ robotics research.
 | | `GET /id/token` | N random tokens (urlsafe or hex) | 1 |
 | | `POST /id/slug` | URL-safe slug | 1 |
 
-Seventeen endpoints, all metered the same way.
+Twenty endpoints, all metered the same way.
 
 Interactive docs (Swagger) are served at `/docs` once running; OpenAPI at `/openapi.json`.
 
