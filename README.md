@@ -1,0 +1,93 @@
+# V-Scientific API
+
+Small, fast, stateless HTTP utilities for developers and AI apps — images,
+QR/barcodes, text and data — on a simple credit meter. No accounts to code
+against, no SDK required, OpenAPI docs built in.
+
+Built by [V-Scientific](https://vijay-v-scientific.com) — independent AI &
+robotics research.
+
+> The full public API is **free during beta** (200 credits/month). Pricing below
+> is what it moves to; early users lock in the launch rates.
+
+## Endpoints
+
+| Family | Endpoint | What it does | Credits |
+|--------|----------|--------------|:-------:|
+| **Image** | `POST /image/info` | format, dimensions, aspect ratio, EXIF presence | 1 |
+| | `POST /image/resize` | resize / keep-aspect | 3 |
+| | `POST /image/thumbnail` | JPEG thumbnail | 3 |
+| | `POST /image/dominant-color` | dominant-colour palette (median-cut) | 2 |
+| | `POST /image/exif-strip` | remove EXIF/GPS metadata | 2 |
+| **QR / barcode** | `POST /qr/generate` | QR PNG, custom size + colour | 2 |
+| **Data** | `POST /csv/to-json` | CSV/TSV → JSON, auto-delimiter sniff | 1 |
+| **Text** | `POST /text/stats` | words, chars, sentences, lines, reading time | 1 |
+
+Interactive docs (Swagger) are served at `/docs` once running; OpenAPI at `/openapi.json`.
+
+## Quick start
+
+Get a free key, then call:
+
+```bash
+# 1. a key (email optional)
+curl -X POST https://api.vijay-v-scientific.com/key \
+  -H 'content-type: application/json' -d '{"email":"you@example.com"}'
+
+# 2. use it
+curl -X POST https://api.vijay-v-scientific.com/qr/generate \
+  -H "x-api-key: vsc_XXXX" -d 'text=https://vijay-v-scientific.com' -o qr.png
+
+# where's my balance?
+curl https://api.vijay-v-scientific.com/usage -H "x-api-key: vsc_XXXX"
+```
+
+`/qr/generate` and `/text/stats` also work with **no key** for quick demos.
+
+## Pricing
+
+| Plan | Credits / month | Price |
+|------|----------------:|------|
+| Free | 200 | free |
+| Starter | 25,000 | 9 GBP / month |
+| Growth | 100,000 | *(set in Stripe)* |
+| Scale | 500,000 | *(set in Stripe)* |
+
+Paid starts at **9 GBP / month for 25,000 calls**. Pay-as-you-go credit
+top-ups are also available. One credit ≈ one lightweight call; heavier
+operations cost more (table above).
+
+## How it works
+
+- **Cloudflare Workers (Python)** — runs at the edge, ~50 ms cold start,
+  D1-backed metering. One `src/` module per concern (`endpoints_*`, `plans`,
+  `billing_engine`, `stripe_api`), wired in `main.py`.
+- **Metering** — a WSGI/ASGI billing middleware checks a key's balance on every
+  request and commits the deduction only after a success (2xx). Failed calls
+  are not charged.
+- **Stripe** — webhook-verified fulfilment grants a plan or a credit top-up.
+
+## Run locally
+
+```bash
+uv venv --python 3.12 .venv && uv pip install -r requirements.txt pytest httpx
+.venv/bin/python -m uvicorn main:app --reload --port 8000   # from src/
+.venv/bin/python -m pytest # 64 tests, no network
+```
+
+The tests run against an in-memory D1 stand-in (`tests/fake_d1.py`) and a real
+Stripe signature roundtrip, so the suite proves the billing engine, the
+endpoints and the entrypoint without a Cloudflare account.
+
+## Deploy (Cloudflare)
+
+```bash
+wrangler d1 execute vijay-api-billing --command="$(cat schema.sql)" --remote  # create tables
+wrangler secret put STRIPE_WEBHOOK_SECRET
+wrangler deploy
+```
+
+## License
+
+Source: MIT (see `LICENSE`). The hosted service at `api.vijay-v-scientific.com`
+is provided as-is under its own terms.

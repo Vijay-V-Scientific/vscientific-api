@@ -1,0 +1,26 @@
+name: CI
+
+# Runs on every push and pull request: syntax-compile, then the full test suite.
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: python -m pip install --upgrade pip && python -m pip install -r requirements.txt pytest httpx
+
+      - name: Compile-check all Python (catches syntax errors fast)
+        run: python -m compileall -q src tests
+
+      - name: Run the test suite
+        run: python -m pytest -q

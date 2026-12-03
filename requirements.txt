@@ -1,0 +1,6 @@
+# Runtime dependencies (installed into the Cloudflare Worker via the Workers
+# build; also used by CI). Version upper-bounds match pyproject.toml.
+fastapi<0.142
+python-multipart
+qrcode
+pillow
