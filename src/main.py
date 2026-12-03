@@ -16,6 +16,7 @@ from endpoints_image import router as image_router
 from endpoints_qr import router as qr_router
 from endpoints_data import router as data_router
 from endpoints_text import router as text_router
+from endpoints_ids import router as ids_router
 from billing_api import router as billing_router
 from stripe_api import router as stripe_router
 
@@ -33,6 +34,7 @@ app.include_router(image_router)
 app.include_router(qr_router)
 app.include_router(data_router)
 app.include_router(text_router)
+app.include_router(ids_router)
 app.include_router(billing_router)
 app.include_router(stripe_router)
 
@@ -41,7 +43,10 @@ app.include_router(stripe_router)
 ENDPOINTS = [
     "/image/info", "/image/exif-strip", "/image/resize",
     "/image/thumbnail", "/image/dominant-color",
-    "/qr/generate", "/csv/to-json", "/text/stats",
+    "/qr/generate",
+    "/csv/to-json", "/data/hash", "/data/base64",
+    "/text/stats", "/text/keywords", "/text/case", "/text/sentiment",
+    "/id/uuid", "/id/token", "/id/slug",
 ]
 
 

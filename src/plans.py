@@ -6,10 +6,13 @@ _PLANS = {"free": 200, "starter": 25000, "growth": 100000, "scale": 500000}
 # credits charged per endpoint
 _COST = {
     "/text/stats": 1, "/csv/to-json": 1, "/image/info": 1,
+    "/data/hash": 1, "/data/base64": 1,
+    "/text/keywords": 1, "/text/case": 1, "/text/sentiment": 1,
+    "/id/uuid": 1, "/id/token": 1, "/id/slug": 1,
     "/qr/generate": 2, "/image/dominant-color": 2, "/image/exif-strip": 2,
     "/image/resize": 3, "/image/thumbnail": 3,
 }
-_KEYLESS = {"/qr/generate", "/text/stats"}   # free demo endpoints, no key needed
+_KEYLESS = {"/qr/generate", "/text/stats", "/id/uuid", "/id/token"}  # free demo, no key
 
 
 def _period():

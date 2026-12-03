@@ -21,7 +21,17 @@ robotics research.
 | | `POST /image/exif-strip` | remove EXIF/GPS metadata | 2 |
 | **QR / barcode** | `POST /qr/generate` | QR PNG, custom size + colour | 2 |
 | **Data** | `POST /csv/to-json` | CSV/TSV → JSON, auto-delimiter sniff | 1 |
+| | `POST /data/hash` | md5/sha1/sha256/sha512 of text or file | 1 |
+| | `POST /data/base64` | base64 encode / decode | 1 |
 | **Text** | `POST /text/stats` | words, chars, sentences, lines, reading time | 1 |
+| | `POST /text/keywords` | top keywords, stop-word filtered | 1 |
+| | `POST /text/case` | upper/snake/kebab/camel/title/sentence | 1 |
+| | `POST /text/sentiment` | lexicon sentiment score + label | 1 |
+| **Identifiers** | `GET /id/uuid` | N UUID v4s | 1 |
+| | `GET /id/token` | N random tokens (urlsafe or hex) | 1 |
+| | `POST /id/slug` | URL-safe slug | 1 |
+
+Sixteen endpoints, all metered the same way.
 
 Interactive docs (Swagger) are served at `/docs` once running; OpenAPI at `/openapi.json`.
 
@@ -42,7 +52,8 @@ curl -X POST https://api.vijay-v-scientific.com/qr/generate \
 curl https://api.vijay-v-scientific.com/usage -H "x-api-key: vsc_XXXX"
 ```
 
-`/qr/generate` and `/text/stats` also work with **no key** for quick demos.
+`/qr/generate`, `/text/stats`, `/id/uuid` and `/id/token` also work with **no
+key** for quick demos (a key sent anyway is still charged).
 
 ## Pricing
 

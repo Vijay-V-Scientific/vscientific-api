@@ -24,3 +24,34 @@ def test_csv_only_returns_first_1000_rows():
     assert r.status_code == 200
     assert r.json()["rows"] == 1200
     assert len(r.json()["data"]) == 1000
+
+
+def test_hash_sha256_known_vector():
+    r = _client().post("/data/hash", data={"text": "abc"})
+    assert r.status_code == 200
+    assert r.json()["hashes"]["sha256"] == (
+        "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad")
+
+
+def test_hash_multiple_algorithms():
+    b = _client().post("/data/hash", data={"text": "hi", "algorithms": "md5,sha1,sha512"}).json()
+    assert set(b["hashes"]) == {"md5", "sha1", "sha512"}
+
+
+def test_hash_unknown_algorithm_400():
+    assert _client().post("/data/hash", data={"text": "x", "algorithms": "foo"}).status_code == 400
+
+
+def test_hash_empty_400():
+    assert _client().post("/data/hash", data={}).status_code == 400
+
+
+def test_base64_encode_decode_roundtrip():
+    c = _client()
+    enc = c.post("/data/base64", data={"text": "hi"}).json()["base64"]
+    assert enc == "aGk="
+    assert c.post("/data/base64", data={"text": enc, "mode": "decode"}).json()["text"] == "hi"
+
+
+def test_base64_invalid_400():
+    assert _client().post("/data/base64", data={"text": "!!!", "mode": "decode"}).status_code == 400
