@@ -4,15 +4,13 @@ from fastapi import FastAPI
 from starlette.testclient import TestClient
 from PIL import Image
 
-from conftest import _inject
+from endpoints_qr import router
 
 
 def _client():
-    import fake_d1
-    from endpoints_qr import router
     app = FastAPI()
     app.include_router(router)
-    return TestClient(_inject(fake_d1.FakeEnv(DB=fake_d1.FakeD1())))
+    return TestClient(app)
 
 
 def test_qr_returns_png():
@@ -33,3 +31,25 @@ def test_qr_color_and_size_accepted():
     c = _client()
     r = c.post("/qr/generate", data={"text": "x", "size": "8", "color": "#ff0000"})
     assert r.status_code == 200
+
+
+def test_qr_svg_returns_xml():
+    r = _client().post("/qr/svg", data={"text": "hello world"})
+    assert r.status_code == 200
+    assert r.headers["content-type"] == "image/svg+xml"
+    assert "<svg" in r.text[:80]
+
+
+def test_qr_svg_rejects_empty():
+    assert _client().post("/qr/svg", data={"text": "   "}).status_code == 400
+
+
+def test_qr_color_applied():
+    # a red QR on white must contain red pixels (not the default black)
+    import io
+    from PIL import Image
+    r = _client().post("/qr/generate", data={"text": "hi", "color": "#ff0000"})
+    img = Image.open(io.BytesIO(r.content)).convert("RGB")
+    has_red = any(px == (255, 0, 0) for px in img.getdata())
+    has_black = any(px == (0, 0, 0) for px in img.getdata())
+    assert has_red and not has_black

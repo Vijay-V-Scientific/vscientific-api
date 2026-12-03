@@ -9,7 +9,7 @@ _COST = {
     "/data/hash": 1, "/data/base64": 1,
     "/text/keywords": 1, "/text/case": 1, "/text/sentiment": 1,
     "/id/uuid": 1, "/id/token": 1, "/id/slug": 1,
-    "/qr/generate": 2, "/image/dominant-color": 2, "/image/exif-strip": 2,
+    "/qr/generate": 2, "/qr/svg": 2, "/image/dominant-color": 2, "/image/exif-strip": 2,
     "/image/resize": 3, "/image/thumbnail": 3,
 }
 _KEYLESS = {"/qr/generate", "/text/stats", "/id/uuid", "/id/token"}  # free demo, no key
