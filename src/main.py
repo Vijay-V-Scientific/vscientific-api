@@ -22,11 +22,16 @@ from endpoints_data_number import router as data_number_router
 from endpoints_data_enc import router as data_enc_router
 from endpoints_data_format import router as data_format_router
 from endpoints_data_csv import router as data_csv_router
+from endpoints_data_timestamp import router as data_timestamp_router
+from endpoints_data_bool import router as data_bool_router
+from endpoints_data_round import router as data_round_router
 from endpoints_text import router as text_router
 from endpoints_text_ops import router as text_ops_router
 from endpoints_text_tools import router as text_tools_router
 from endpoints_text_phonetic import router as text_phonetic_router
+from endpoints_text_titlecase import router as text_titlecase_router
 from endpoints_ids import router as ids_router
+from endpoints_ids_nanoid import router as ids_nanoid_router
 from billing_api import router as billing_router
 from stripe_api import router as stripe_router
 
@@ -50,11 +55,16 @@ app.include_router(data_number_router)
 app.include_router(data_enc_router)
 app.include_router(data_format_router)
 app.include_router(data_csv_router)
+app.include_router(data_timestamp_router)
+app.include_router(data_bool_router)
+app.include_router(data_round_router)
 app.include_router(text_router)
 app.include_router(text_ops_router)
 app.include_router(text_tools_router)
 app.include_router(text_phonetic_router)
+app.include_router(text_titlecase_router)
 app.include_router(ids_router)
+app.include_router(ids_nanoid_router)
 app.include_router(billing_router)
 app.include_router(stripe_router)
 
@@ -68,9 +78,11 @@ ENDPOINTS = [
     "/csv/to-json", "/data/hash", "/data/base64", "/data/base32",
     "/data/json", "/data/url", "/data/color", "/data/roman", "/data/number-words",
     "/data/mime", "/data/hex", "/data/bytes", "/data/duration", "/data/csv",
+    "/data/timestamp", "/data/bool", "/data/round",
     "/text/stats", "/text/keywords", "/text/case", "/text/sentiment",
     "/text/regex", "/text/lorem", "/text/diff", "/text/transliterate", "/text/phonetic",
-    "/id/uuid", "/id/token", "/id/slug", "/id/password",
+    "/text/titlecase",
+    "/id/uuid", "/id/token", "/id/slug", "/id/password", "/id/nanoid",
 ]
 
 

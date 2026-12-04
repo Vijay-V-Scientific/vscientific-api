@@ -39,6 +39,9 @@ robotics research.
 | | `POST /data/bytes` | bytes ↔ human size (KiB/MiB…) | 1 |
 | | `POST /data/duration` | seconds → days/hours/min/sec | 1 |
 | | `POST /data/csv` | JSON records → CSV text | 1 |
+| | `POST /data/timestamp` | unix epoch ↔ ISO-8601 (UTC) | 1 |
+| | `POST /data/bool` | parse "yes"/"on"/"1"/"true" → boolean | 1 |
+| | `POST /data/round` | round: decimals / significant / multiple | 1 |
 | **Text** | `POST /text/stats` | words, chars, sentences, lines, reading time | 1 |
 | | `POST /text/keywords` | top keywords, stop-word filtered | 1 |
 | | `POST /text/case` | upper/snake/kebab/camel/title/sentence | 1 |
@@ -48,12 +51,14 @@ robotics research.
 | | `POST /text/diff` | unified / context line diff, added/removed counts | 1 |
 | | `POST /text/transliterate` | fold accents, ASCII transliteration | 1 |
 | | `POST /text/phonetic` | spell text with the NATO phonetic alphabet | 1 |
+| | `POST /text/titlecase` | smart title case (small words kept lower) | 1 |
 | **Identifiers** | `GET /id/uuid` | N UUID v4s | 1 |
 | | `GET /id/token` | N random tokens (urlsafe or hex) | 1 |
 | | `POST /id/slug` | URL-safe slug | 1 |
 | | `POST /id/password` | strong passwords, class guarantees | 1 |
+| | `POST /id/nanoid` | NanoID (URL-safe, configurable alphabet) | 1 |
 
-Thirty-eight endpoints, all metered the same way.
+Forty-three endpoints, all metered the same way.
 
 Interactive docs (Swagger) are served at `/docs` once running; OpenAPI at `/openapi.json`.
 
@@ -105,7 +110,7 @@ operations cost more (table above).
 ```bash
 uv venv --python 3.12 .venv && uv pip install -r requirements.txt pytest httpx
 .venv/bin/python -m uvicorn main:app --reload --port 8000   # from src/
-.venv/bin/python -m pytest # 192 tests, no network
+.venv/bin/python -m pytest # 234 tests, no network
 ```
 
 The tests run against an in-memory D1 stand-in (`tests/fake_d1.py`) and a real
