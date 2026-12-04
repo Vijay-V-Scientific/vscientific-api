@@ -22,6 +22,7 @@ robotics research.
 | | `POST /image/convert` | convert format (webp/jpeg/png/gif/bmp) | 2 |
 | | `POST /image/crop` | crop by left/top/width/height | 2 |
 | | `POST /image/base64` | image → base64 data URI | 1 |
+| | `POST /image/compress` | re-encode to shrink (default WebP), never larger than input | 2 |
 | **QR / barcode** | `POST /qr/generate` | QR PNG, custom size + colour | 2 |
 | | `POST /qr/svg` | QR as scalable vector SVG | 2 |
 | **Data** | `POST /csv/to-json` | CSV/TSV → JSON, auto-delimiter sniff | 1 |

@@ -45,7 +45,7 @@ app.include_router(stripe_router)
 ENDPOINTS = [
     "/image/info", "/image/exif-strip", "/image/resize",
     "/image/thumbnail", "/image/dominant-color",
-    "/image/convert", "/image/crop", "/image/base64",
+    "/image/convert", "/image/crop", "/image/base64", "/image/compress",
     "/qr/generate", "/qr/svg",
     "/csv/to-json", "/data/hash", "/data/base64",
     "/text/stats", "/text/keywords", "/text/case", "/text/sentiment",
