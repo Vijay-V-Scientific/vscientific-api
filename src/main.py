@@ -19,9 +19,13 @@ from endpoints_data import router as data_router
 from endpoints_data_ops import router as data_ops_router
 from endpoints_data_color import router as data_color_router
 from endpoints_data_number import router as data_number_router
+from endpoints_data_enc import router as data_enc_router
+from endpoints_data_format import router as data_format_router
+from endpoints_data_csv import router as data_csv_router
 from endpoints_text import router as text_router
 from endpoints_text_ops import router as text_ops_router
 from endpoints_text_tools import router as text_tools_router
+from endpoints_text_phonetic import router as text_phonetic_router
 from endpoints_ids import router as ids_router
 from billing_api import router as billing_router
 from stripe_api import router as stripe_router
@@ -43,9 +47,13 @@ app.include_router(data_router)
 app.include_router(data_ops_router)
 app.include_router(data_color_router)
 app.include_router(data_number_router)
+app.include_router(data_enc_router)
+app.include_router(data_format_router)
+app.include_router(data_csv_router)
 app.include_router(text_router)
 app.include_router(text_ops_router)
 app.include_router(text_tools_router)
+app.include_router(text_phonetic_router)
 app.include_router(ids_router)
 app.include_router(billing_router)
 app.include_router(stripe_router)
@@ -59,8 +67,9 @@ ENDPOINTS = [
     "/qr/generate", "/qr/svg",
     "/csv/to-json", "/data/hash", "/data/base64", "/data/base32",
     "/data/json", "/data/url", "/data/color", "/data/roman", "/data/number-words",
+    "/data/mime", "/data/hex", "/data/bytes", "/data/duration", "/data/csv",
     "/text/stats", "/text/keywords", "/text/case", "/text/sentiment",
-    "/text/regex", "/text/lorem", "/text/diff", "/text/transliterate",
+    "/text/regex", "/text/lorem", "/text/diff", "/text/transliterate", "/text/phonetic",
     "/id/uuid", "/id/token", "/id/slug", "/id/password",
 ]
 

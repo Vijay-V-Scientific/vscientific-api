@@ -34,6 +34,11 @@ robotics research.
 | | `POST /data/color` | hex → RGB / HSL / WCAG luminance | 1 |
 | | `POST /data/roman` | integer → Roman numeral | 1 |
 | | `POST /data/number-words` | integer → English words | 1 |
+| | `POST /data/mime` | MIME type guess from filename/extension | 1 |
+| | `POST /data/hex` | text → hex / hex → text | 1 |
+| | `POST /data/bytes` | bytes ↔ human size (KiB/MiB…) | 1 |
+| | `POST /data/duration` | seconds → days/hours/min/sec | 1 |
+| | `POST /data/csv` | JSON records → CSV text | 1 |
 | **Text** | `POST /text/stats` | words, chars, sentences, lines, reading time | 1 |
 | | `POST /text/keywords` | top keywords, stop-word filtered | 1 |
 | | `POST /text/case` | upper/snake/kebab/camel/title/sentence | 1 |
@@ -42,12 +47,13 @@ robotics research.
 | | `POST /text/lorem` | placeholder words / sentences / paragraphs | 1 |
 | | `POST /text/diff` | unified / context line diff, added/removed counts | 1 |
 | | `POST /text/transliterate` | fold accents, ASCII transliteration | 1 |
+| | `POST /text/phonetic` | spell text with the NATO phonetic alphabet | 1 |
 | **Identifiers** | `GET /id/uuid` | N UUID v4s | 1 |
 | | `GET /id/token` | N random tokens (urlsafe or hex) | 1 |
 | | `POST /id/slug` | URL-safe slug | 1 |
 | | `POST /id/password` | strong passwords, class guarantees | 1 |
 
-Thirty-two endpoints, all metered the same way.
+Thirty-eight endpoints, all metered the same way.
 
 Interactive docs (Swagger) are served at `/docs` once running; OpenAPI at `/openapi.json`.
 
@@ -99,7 +105,7 @@ operations cost more (table above).
 ```bash
 uv venv --python 3.12 .venv && uv pip install -r requirements.txt pytest httpx
 .venv/bin/python -m uvicorn main:app --reload --port 8000   # from src/
-.venv/bin/python -m pytest # 158 tests, no network
+.venv/bin/python -m pytest # 192 tests, no network
 ```
 
 The tests run against an in-memory D1 stand-in (`tests/fake_d1.py`) and a real
