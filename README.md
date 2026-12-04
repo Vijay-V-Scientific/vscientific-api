@@ -28,15 +28,20 @@ robotics research.
 | **Data** | `POST /csv/to-json` | CSV/TSV → JSON, auto-delimiter sniff | 1 |
 | | `POST /data/hash` | md5/sha1/sha256/sha512 of text or file | 1 |
 | | `POST /data/base64` | base64 encode / decode | 1 |
+| | `POST /data/json` | validate / pretty-print / minify JSON | 1 |
+| | `POST /data/url` | URL encode / decode / query-string parse | 1 |
 | **Text** | `POST /text/stats` | words, chars, sentences, lines, reading time | 1 |
 | | `POST /text/keywords` | top keywords, stop-word filtered | 1 |
 | | `POST /text/case` | upper/snake/kebab/camel/title/sentence | 1 |
 | | `POST /text/sentiment` | lexicon sentiment score + label | 1 |
+| | `POST /text/regex` | regex match / search / findall / replace / split | 1 |
+| | `POST /text/lorem` | placeholder words / sentences / paragraphs | 1 |
 | **Identifiers** | `GET /id/uuid` | N UUID v4s | 1 |
 | | `GET /id/token` | N random tokens (urlsafe or hex) | 1 |
 | | `POST /id/slug` | URL-safe slug | 1 |
+| | `POST /id/password` | strong passwords, class guarantees | 1 |
 
-Twenty-one endpoints, all metered the same way.
+Twenty-six endpoints, all metered the same way.
 
 Interactive docs (Swagger) are served at `/docs` once running; OpenAPI at `/openapi.json`.
 

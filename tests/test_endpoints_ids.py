@@ -40,3 +40,41 @@ def test_slug():
 
 def test_slug_strips_accents():
     assert _client().post("/id/slug", data={"text": "Café Über"}).json()["slug"] == "cafe-uber"
+
+
+def test_password_length_and_count():
+    c = _client()
+    j = c.post("/id/password", data={"length": "10", "count": "4"}).json()
+    assert j["length"] == 10 and len(j["passwords"]) == 4
+    assert all(len(p) == 10 for p in j["passwords"])
+
+
+def test_password_lower_only_is_one_class():
+    c = _client()
+    j = c.post("/id/password", data={"length": "8", "upper": "false",
+ "digits": "false", "symbols": "false"}).json()
+    assert j["classes"] == 1
+    assert all(p.islower() for p in j["passwords"])
+
+
+def test_password_symbols_off_gives_three_classes():
+    c = _client()
+    j = c.post("/id/password", data={"length": "12", "symbols": "false"}).json()
+    assert j["classes"] == 3
+
+
+def test_password_guarantees_every_enabled_class():
+    c = _client()
+    j = c.post("/id/password", data={"length": "8", "count": "200"}).json()
+    sym = set("!@#$%^&*()-_=+[]{};:,.?")
+    for p in j["passwords"]:
+        assert any(ch.islower() for ch in p)
+        assert any(ch.isupper() for ch in p)
+        assert any(ch.isdigit() for ch in p)
+        assert any(ch in sym for ch in p)
+
+
+def test_password_length_clamps():
+    c = _client()
+    assert c.post("/id/password", data={"length": "2"}).json()["length"] == 4
+    assert c.post("/id/password", data={"length": "999"}).json()["length"] == 128
