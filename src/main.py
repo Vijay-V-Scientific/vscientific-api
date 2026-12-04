@@ -13,6 +13,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from plans import _period  # re-exported for existing imports (tests)
 from billing_engine import Billing
 from endpoints_image import router as image_router
+from endpoints_image_ops import router as image_ops_router
 from endpoints_qr import router as qr_router
 from endpoints_data import router as data_router
 from endpoints_text import router as text_router
@@ -31,6 +32,7 @@ app = FastAPI(
 
 # Endpoints
 app.include_router(image_router)
+app.include_router(image_ops_router)
 app.include_router(qr_router)
 app.include_router(data_router)
 app.include_router(text_router)
