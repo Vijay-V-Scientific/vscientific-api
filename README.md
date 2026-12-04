@@ -36,7 +36,7 @@ robotics research.
 | | `GET /id/token` | N random tokens (urlsafe or hex) | 1 |
 | | `POST /id/slug` | URL-safe slug | 1 |
 
-Twenty endpoints, all metered the same way.
+Twenty-one endpoints, all metered the same way.
 
 Interactive docs (Swagger) are served at `/docs` once running; OpenAPI at `/openapi.json`.
 
