@@ -55,3 +55,27 @@ def test_base64_encode_decode_roundtrip():
 
 def test_base64_invalid_400():
     assert _client().post("/data/base64", data={"text": "!!!", "mode": "decode"}).status_code == 400
+
+
+def test_base32_encode():
+    assert _client().post("/data/base32", data={"text": "hi"}).json()["base32"] == "NBUQ===="
+
+
+def test_base32_roundtrip():
+    c = _client()
+    enc = c.post("/data/base32", data={"text": "hello world"}).json()["base32"]
+    dec = c.post("/data/base32", data={"text": enc, "mode": "decode"}).json()["text"]
+    assert dec == "hello world"
+
+
+def test_base32_decode_casefold():
+    # b32decode with casefold=True accepts lowercase input
+    assert _client().post("/data/base32", data={"text": "nbuq====", "mode": "decode"}).json()["text"] == "hi"
+
+
+def test_base32_bad_mode_400():
+    assert _client().post("/data/base32", data={"text": "x", "mode": "zz"}).status_code == 400
+
+
+def test_base32_invalid_decode_400():
+    assert _client().post("/data/base32", data={"text": "!!!!", "mode": "decode"}).status_code == 400

@@ -48,3 +48,16 @@ async def data_base64(text: str = Form(...), mode: str = Form("encode")) -> dict
         except Exception:  # noqa: BLE001
             raise HTTPException(400, "invalid base64 or not valid utf-8")
     raise HTTPException(400, "mode must be encode or decode")
+
+
+@router.post("/data/base32")
+async def data_base32(text: str = Form(...), mode: str = Form("encode")) -> dict:
+    mode = mode.lower()
+    if mode == "encode":
+        return {"base32": base64.b32encode(text.encode("utf-8")).decode("ascii")}
+    if mode == "decode":
+        try:
+            return {"text": base64.b32decode(text, casefold=True).decode("utf-8")}
+        except Exception:  # noqa: BLE001
+            raise HTTPException(400, "invalid base32 or not valid utf-8")
+    raise HTTPException(400, "mode must be encode or decode")
